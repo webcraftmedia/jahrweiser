@@ -54,7 +54,7 @@
     "@schedule-x/calendar": "4.8.0",
     "@schedule-x/calendar-controls": "4.9.1",
     "@schedule-x/events-service": "4.9.1",
-    "@schedule-x/theme-default": "4.9.1",
+    "@schedule-x/theme-default": "4.9.2",
     "@schedule-x/vue": "4.1.0",
     "@vite-pwa/nuxt": "^1.1.1",
     "cross-env": "^10.1.0",

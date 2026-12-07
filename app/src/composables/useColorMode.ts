@@ -1,3 +1,5 @@
+import { readSetting, writeSetting } from '~/utils/storage'
+
 const STORAGE_KEY = 'jahrweiser-dark'
 
 /** Matches the transition on `.color-switch-circle` in assets/css/jahrweiser.css. */
@@ -15,7 +17,7 @@ function toggle() {
   const willBeDark = !isDark.value
 
   isDark.value = willBeDark
-  localStorage.setItem(STORAGE_KEY, String(isDark.value))
+  writeSetting(STORAGE_KEY, String(isDark.value))
 
   // Skip animation if user prefers reduced motion
   if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
@@ -83,7 +85,7 @@ export function useColorMode() {
   if (!initialized && import.meta.client) {
     initialized = true
 
-    const stored = localStorage.getItem(STORAGE_KEY)
+    const stored = readSetting(STORAGE_KEY)
     if (stored !== null) {
       isDark.value = stored === 'true'
     } else {

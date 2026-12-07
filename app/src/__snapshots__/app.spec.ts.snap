@@ -73,6 +73,7 @@ exports[`App > renders default page 1`] = `
           <p class="text-base font-body">components.BootFallback.noscript</p>
         </div>
       </noscript>
+      <!--v-if-->
       <transition-stub name="page" mode="out-in" appear="false" persisted="false" css="true">
         <div data-v-45258083="">
           <!-- Email sent confirmation -->

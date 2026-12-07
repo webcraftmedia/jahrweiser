@@ -25,6 +25,11 @@
       "older": "Eine ältere Version auf GitHub ansehen | {n} ältere Versionen auf GitHub ansehen",
       "version": "Version {version}"
     },
+    "CookieNotice": {
+      "hint": "Bitte erlaube Cookies für {host} (meist über das Symbol links in der Adressleiste) und lade die Seite danach neu.",
+      "text": "Dein Browser lässt den Jahrweiser keine Cookies speichern. Ohne Cookie kann er sich nicht merken, dass du angemeldet bist — die Anmeldung funktioniert so nicht.",
+      "title": "Cookies sind blockiert"
+    },
     "Footer": {
       "changelog": "Versionshistorie",
       "changelog-intro-after": "GitHub abzurufen",
@@ -401,6 +406,23 @@
       "open": "Öffnen",
       "open-issue": "{number}. Ausgabe vom {date} öffnen (PDF)",
       "title": "Blättchen"
+    },
+    "error": {
+      "code": "Fehlercode {code}",
+      "cookies": {
+        "text": "Dein Browser lässt den Jahrweiser keine Cookies und keine Daten speichern. Ohne das funktioniert die Anmeldung nicht.",
+        "title": "Cookies sind blockiert"
+      },
+      "generic": {
+        "text": "Beim Laden dieser Seite ist ein Fehler aufgetreten. Lade die Seite neu oder versuch es später noch einmal.",
+        "title": "Etwas ist schiefgelaufen"
+      },
+      "home": "Zur Startseite",
+      "not-found": {
+        "text": "Diese Seite gibt es nicht (mehr). Vielleicht ist der Link veraltet.",
+        "title": "Seite nicht gefunden"
+      },
+      "reload": "Neu laden"
     },
     "index": {
       "details": {

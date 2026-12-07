@@ -1,5 +1,7 @@
 import { describe, expect, it, vi, beforeEach, onTestFinished } from 'vitest'
 
+import { blockStorage } from '../../test/helpers/blocked-storage'
+
 // Reset module state between tests
 let useColorMode: typeof import('./useColorMode').useColorMode
 
@@ -180,5 +182,17 @@ describe('useColorMode', () => {
     toggle()
     expect(isDark.value).toBe(true)
     expect(document.querySelector('.color-switch-overlay')).toBeNull()
+  })
+
+  it('follows the system and still toggles when the browser locks the storage', () => {
+    vi.spyOn(window, 'matchMedia').mockReturnValue({
+      matches: true,
+      addEventListener: vi.fn(),
+    } as unknown as MediaQueryList)
+    blockStorage()
+    const { isDark, toggle } = useColorMode()
+    expect(isDark.value).toBe(true)
+    toggle()
+    expect(isDark.value).toBe(false)
   })
 })

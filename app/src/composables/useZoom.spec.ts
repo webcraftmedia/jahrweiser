@@ -1,5 +1,7 @@
 import { describe, expect, it, vi, beforeEach } from 'vitest'
 
+import { blockStorage } from '../../test/helpers/blocked-storage'
+
 let useZoom: typeof import('./useZoom').useZoom
 
 describe('useZoom', () => {
@@ -62,5 +64,14 @@ describe('useZoom', () => {
     const { zoomLevel, loginZoom } = useZoom()
     zoomLevel.value = 1.5
     expect(loginZoom.value).toBe(1 + (1.5 - 1) * 0.625)
+  })
+
+  it('keeps working with the default when the browser locks the storage', async () => {
+    blockStorage()
+    const { zoomLevel } = useZoom()
+    expect(zoomLevel.value).toBe(1.0)
+    zoomLevel.value = 1.5
+    await nextTick()
+    expect(zoomLevel.value).toBe(1.5)
   })
 })

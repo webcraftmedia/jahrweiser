@@ -2,6 +2,7 @@ import { readFileSync } from 'node:fs'
 import path from 'node:path'
 
 import { paletteMailColorForIndex } from '../../shared/calendar-palette'
+import { singleLine } from '../../shared/singleLine'
 
 import {
   calendarKey,
@@ -123,7 +124,9 @@ export async function collectEventsForUser(
           startDate: start,
           endDate: toComparableDate(occ.endDate),
           allDay: occ.allDay,
-          title: occ.item.summary,
+          // A line break typed into the title by mistake would tear the event
+          // line of the plain-text mail apart; the calendar never shows it.
+          title: singleLine(occ.item.summary),
           description: optionalText(occ.item.component, 'description'),
           location: optionalText(occ.item.component, 'location'),
           detailUrl: buildDetailUrl(clientUri, start, id, occ.occurrence),

@@ -8,6 +8,7 @@ import {
   LOCAL_DATE_TIME_PATTERN,
   formatLocalDateTime,
 } from '../../shared/feedback'
+import { singleLine } from '../../shared/singleLine'
 import { defaultParams, emailRenderer } from '../helpers/email'
 
 const contextSchema = z.object({
@@ -67,11 +68,6 @@ const bodySchema = z.discriminatedUnion('kind', [
  * restart costs at most one extra mail, and no schema has to know about it.
  */
 const lastSentAt = new Map<string, number>()
-
-/** Strips what would otherwise let a value forge a mail header. */
-function singleLine(value: string): string {
-  return value.replace(/[\r\n]+/g, ' ').trim()
-}
 
 export default defineEventHandler(async (event) => {
   const session = await requireUserSession(event)

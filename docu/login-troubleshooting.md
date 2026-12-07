@@ -11,6 +11,7 @@ woran man in fünf Minuten erkennt, ob das Problem auf unserer Seite liegt.
 | „Diese Seite konnte nicht geladen werden" | Die App ist nie gestartet, und sie sagt es jetzt selbst                      |
 | Wieder das Login-Formular, ohne Erklärung | Anmeldung lief durch, der Browser behielt sie nicht                          |
 | „Dieser Link wurde bereits verwendet"     | Token verbraucht — oft vom Virenscanner des Postfachs                        |
+| „Cookies sind blockiert"                  | Der Browser verweigert der Seite Cookies — die Anmeldung kann nicht halten   |
 
 Zu den drei Punkten gibt es zwei verschiedene Ursachen, und sie sehen für das
 Mitglied gleich aus:
@@ -98,7 +99,14 @@ früher landete es wortlos wieder im Login-Formular, mit einem Link weniger.
    **Login-Code** aus derselben Mail auf der Login-Seite eintippen, auf der die
    Mail angefordert wurde. Alternativ den Link kopieren und in
    Chrome/Safari/Firefox öffnen.
-2. **Cookies blockiert** (Privatmodus, strenge Tracking-Einstellung).
+2. **Cookies blockiert** (Privatmodus, strenge Tracking-Einstellung). Das
+   Login-Layout erkennt das selbst (`src/components/CookieNotice.vue`) und sagt
+   es vor dem Absenden. Früher stürzte die Login-Seite in Chrome dabei mit
+   „500 — Failed to read the 'localStorage' property" ab: Chrome wirft schon
+   beim Lesen von `window.localStorage`, und `nuxt-auth-utils` liest es
+   ungeschützt. Seitdem ersetzt `shared/storageGuard.ts` einen gesperrten
+   Speicher vor dem App-Start durch einen im Arbeitsspeicher. Andere Fehler
+   zeigt `src/error.vue` auf Deutsch statt der rohen Exception.
 3. **Gerätedatum grob falsch** — ein Cookie mit Ablauf „in der Vergangenheit"
    wird sofort verworfen.
 

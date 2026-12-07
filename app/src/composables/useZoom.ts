@@ -1,3 +1,5 @@
+import { readSetting, writeSetting } from '~/utils/storage'
+
 const ZOOM_KEY = 'jahrweiser-zoom'
 
 const zoomLevel = ref(1.0)
@@ -7,7 +9,7 @@ export function useZoom() {
   if (!initialized && import.meta.client) {
     initialized = true
 
-    const stored = localStorage.getItem(ZOOM_KEY)
+    const stored = readSetting(ZOOM_KEY)
     if (stored !== null) {
       const parsed = parseFloat(stored)
       if (!Number.isNaN(parsed) && parsed >= 0.8 && parsed <= 1.8) {
@@ -16,7 +18,7 @@ export function useZoom() {
     }
 
     watch(zoomLevel, (val) => {
-      localStorage.setItem(ZOOM_KEY, String(val))
+      writeSetting(ZOOM_KEY, String(val))
     })
   }
 

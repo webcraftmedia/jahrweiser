@@ -1,6 +1,7 @@
 import { defineNuxtConfig } from 'nuxt/config'
 
 import pwaIcons from './assets/pwa-icons.json'
+import { STORAGE_GUARD } from './shared/storageGuard'
 
 import type { NuxtConfig } from 'nuxt/schema'
 
@@ -31,6 +32,10 @@ export default defineNuxtConfig({
     pageTransition: { name: 'page', mode: 'out-in' },
     head: {
       script: [
+        // First of all: dependencies read localStorage unguarded, and a browser
+        // that blocks cookies throws on that read (shared/storageGuard.ts).
+        // Inline rather than a file, so it costs no request and works offline.
+        { innerHTML: STORAGE_GUARD },
         // Classic and not deferred, so it runs before the (always deferred)
         // module bundle — see public/polyfills.js for why that ordering is the
         // whole point. Served from our own origin: a polyfill CDN would put a

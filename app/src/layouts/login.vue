@@ -10,6 +10,7 @@
       <!-- Only on this layout: elsewhere a dead app is obvious, here it looks
            like the page is still working. -->
       <BootFallback />
+      <CookieNotice />
       <slot />
     </div>
 

@@ -54,7 +54,7 @@ describe('STORAGE_GUARD', () => {
     storage.removeItem('a')
     expect(storage.getItem('a')).toBeNull()
     storage.clear()
-    expect(storage.length).toBe(0)
+    expect(storage).toHaveLength(0)
   })
 
   it('does not hand out inherited properties as stored values', () => {

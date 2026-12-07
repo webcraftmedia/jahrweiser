@@ -421,6 +421,29 @@ describe('collectEventsForUser', () => {
     expect(result[0]!.detailUrl).toBe('http://app.example.com/2025/03/event/simple-event-1')
   })
 
+  it('puts a title with stray line breaks on one line, as the calendar shows it', async () => {
+    // As it came in: a line break typed into the title (escaped `\\n` in iCal)
+    // ended up verbatim in the plain-text newsletter.
+    mockFindEvents.mockResolvedValue([
+      {
+        href: '/cal/work/simple-event-1.ics',
+        props: {
+          calendarData: SIMPLE_EVENT.replace(
+            'SUMMARY:Test Event',
+            'SUMMARY:Beisammensein bei Simone und Wolfgang\\n in\\nSeeheim',
+          ),
+        },
+      },
+    ])
+    const result = await collectEventsForUser(
+      DAV_CONFIG,
+      'http://app.example.com',
+      'test@example.com',
+      range,
+    )
+    expect(result[0]!.title).toBe('Beisammensein bei Simone und Wolfgang in Seeheim')
+  })
+
   it('strips trailing slash from clientUri when building detail URLs', async () => {
     mockFindEvents.mockResolvedValue([
       {

@@ -1,5 +1,33 @@
 # Changelog
 
+## [1.19.5](https://github.com/webcraftmedia/jahrweiser/compare/jahrweiser-v1.19.4...jahrweiser-v1.19.5) (2026-12-07)
+
+
+### Bug Fixes
+
+* **app:** keep event titles on one line in the newsletter ([#612](https://github.com/webcraftmedia/jahrweiser/issues/612)) ([09b5f5c](https://github.com/webcraftmedia/jahrweiser/commit/09b5f5c9fa018179246a7568b18d482518e368fc))
+* **app:** survive blocked cookies and explain errors in German ([#610](https://github.com/webcraftmedia/jahrweiser/issues/610)) ([41c2da5](https://github.com/webcraftmedia/jahrweiser/commit/41c2da5678e00c651d34189fcb5698e718a6c19c))
+* **db:** store login tokens only as a hash ([#553](https://github.com/webcraftmedia/jahrweiser/issues/553)) ([c2c1a5a](https://github.com/webcraftmedia/jahrweiser/commit/c2c1a5a119cf8650110e882b761fc6805fbe0865))
+
+
+### Build System & Dependencies
+
+* **deps-dev:** bump @playwright/test from 1.64.1 to 1.65.2 in /app ([#601](https://github.com/webcraftmedia/jahrweiser/issues/601)) ([53909e3](https://github.com/webcraftmedia/jahrweiser/commit/53909e3baab36f9710ebaaa2ed099efd70f8eaa1))
+* **deps-dev:** bump @types/node from 26.6.5 to 26.6.11 in /app ([#587](https://github.com/webcraftmedia/jahrweiser/issues/587)) ([d51734f](https://github.com/webcraftmedia/jahrweiser/commit/d51734f254a608c187b63aeea1b530c181d6c772))
+* **deps-dev:** bump browserslist from 4.29.4 to 4.29.6 in /app ([#577](https://github.com/webcraftmedia/jahrweiser/issues/577)) ([8ab51b0](https://github.com/webcraftmedia/jahrweiser/commit/8ab51b0131a9a69e261837540287e0400b632be7))
+* **deps-dev:** bump dotenv from 18.0.9 to 18.0.10 in /app ([#571](https://github.com/webcraftmedia/jahrweiser/issues/571)) ([552528d](https://github.com/webcraftmedia/jahrweiser/commit/552528d4361ce4d7972c94a51dea2fedc7c02148))
+* **deps-dev:** bump eslint from 10.13.0 to 10.16.0 in /app ([#597](https://github.com/webcraftmedia/jahrweiser/issues/597)) ([209c3af](https://github.com/webcraftmedia/jahrweiser/commit/209c3af2f5345ca5f1fe257a13f23335046d2621))
+* **deps-dev:** bump eslint-config-it4c from 0.14.1 to 0.15.0 in /app ([#591](https://github.com/webcraftmedia/jahrweiser/issues/591)) ([003cc7c](https://github.com/webcraftmedia/jahrweiser/commit/003cc7c6244ca845db1d547e78e6552ca6e926ed))
+* **deps:** bump @schedule-x/calendar-controls from 4.9.1 to 4.9.2 in /app ([#588](https://github.com/webcraftmedia/jahrweiser/issues/588)) ([74a086a](https://github.com/webcraftmedia/jahrweiser/commit/74a086a9b74a608051c2d530a4c19f67e1cc849d))
+* **deps:** bump @schedule-x/theme-default from 4.9.1 to 4.9.2 in /app ([#589](https://github.com/webcraftmedia/jahrweiser/issues/589)) ([e64bf8d](https://github.com/webcraftmedia/jahrweiser/commit/e64bf8daaa4678fe16fa330d5b7ecb71e9bbd2aa))
+* **deps:** bump actions/setup-node from 7.1.0 to 7.2.0 ([#596](https://github.com/webcraftmedia/jahrweiser/issues/596)) ([502c948](https://github.com/webcraftmedia/jahrweiser/commit/502c9480061c2cbf5357fb1513dd8c873b4a315f))
+* **deps:** bump mysql2 from 3.24.6 to 3.26.1 in /app ([#604](https://github.com/webcraftmedia/jahrweiser/issues/604)) ([ebb3945](https://github.com/webcraftmedia/jahrweiser/commit/ebb39451213159ce048afb4b670a03359a054d1a))
+* **deps:** bump nodemailer from 10.2.1 to 10.6.3 in /app ([#599](https://github.com/webcraftmedia/jahrweiser/issues/599)) ([d7683cb](https://github.com/webcraftmedia/jahrweiser/commit/d7683cb033b156295ee49be00f565191311a5185))
+* **deps:** bump nuxt-svgo from 5.3.0 to 5.3.6 in /app ([#602](https://github.com/webcraftmedia/jahrweiser/issues/602)) ([58958be](https://github.com/webcraftmedia/jahrweiser/commit/58958be7d024ef66526baab59a7c62187f109bb5))
+* **deps:** bump tsdav from 2.5.0 to 2.5.2 in /app ([#598](https://github.com/webcraftmedia/jahrweiser/issues/598)) ([1c541ff](https://github.com/webcraftmedia/jahrweiser/commit/1c541ffc0bea37e4bf8d1729d2de3ae1e1c58162))
+* **deps:** bump vue from 3.5.44 to 3.5.47 in /app ([#606](https://github.com/webcraftmedia/jahrweiser/issues/606)) ([cabeac6](https://github.com/webcraftmedia/jahrweiser/commit/cabeac60481721ef0c27ca093d64976072f5b3c0))
+* **deps:** bump vue-router from 5.4.0 to 5.6.1 in /app ([#605](https://github.com/webcraftmedia/jahrweiser/issues/605)) ([92a36a5](https://github.com/webcraftmedia/jahrweiser/commit/92a36a5cb64eca0d120de894c2dd1a3108db2790))
+
 ## [1.19.4](https://github.com/webcraftmedia/jahrweiser/compare/jahrweiser-v1.19.3...jahrweiser-v1.19.4) (2026-10-28)
 
 

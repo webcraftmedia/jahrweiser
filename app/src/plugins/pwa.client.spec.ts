@@ -1,5 +1,6 @@
 import { mockNuxtImport } from '@nuxt/test-utils/runtime'
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest'
+import { effectScope } from 'vue'
 
 import { env, UA } from '../../test/helpers/device-env'
 import { installHintEligible, installUnsupported } from '../utils/installPrompt'
@@ -72,6 +73,14 @@ function offlineSessionEnabled() {
   return offline.enabled
 }
 
+/**
+ * One per test: the hooks run inside it, so the watchers they start (the
+ * logged-in watch for the start pages) end with the test. In the app they live
+ * as long as the app; here they would otherwise outlive it and react to the
+ * next test's session — one call per earlier test.
+ */
+let scope = effectScope()
+
 /** Runs the plugin with a Nuxt app that records its hooks. */
 async function run(device: DeviceEnv) {
   mocks.env = device
@@ -80,12 +89,13 @@ async function run(device: DeviceEnv) {
     hook: vi.fn((name: string, fn: () => void) => {
       // Several plugins' worth of hooks under one name run in order.
       const before = hooks[name]
+      const inScope = () => scope.run(fn)
       hooks[name] = before
         ? () => {
             before()
-            fn()
+            inScope()
           }
-        : fn
+        : inScope
     }),
   }
   ;(plugin as unknown as (app: typeof nuxtApp) => void)(nuxtApp)
@@ -102,6 +112,11 @@ describe('pwa plugin', () => {
     installHintEligible.value = false
     installUnsupported.value = false
     useRuntimeConfig().public.serviceWorker = true
+  })
+
+  afterEach(() => {
+    scope.stop()
+    scope = effectScope()
   })
 
   it('gives a desktop browser nothing: no manifest, no worker, no hint', async () => {

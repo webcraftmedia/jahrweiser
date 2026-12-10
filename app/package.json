@@ -64,7 +64,7 @@
     "mysql2": "^3.26.1",
     "nodemailer": "^10.6.3",
     "nuxt": "^4.6.2",
-    "nuxt-auth-utils": "^0.5.32",
+    "nuxt-auth-utils": "^0.6.4",
     "nuxt-svgo": "^5.3.6",
     "pug": "^3.0.4",
     "temporal-polyfill": "0.3.2",

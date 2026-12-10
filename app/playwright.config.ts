@@ -8,7 +8,7 @@ const PORT = process.env.E2E_PORT ?? '3000'
 const BASE_URL = `http://localhost:${PORT}`
 
 const SERVER_ENV = [
-  'NUXT_SESSION_PASSWORD=12345678901234567890123456789012',
+  'NUXT_APP_SECRET=12345678901234567890123456789012',
   'DAV_URL=http://localhost:123',
   'DAV_USERNAME=username',
   'DAV_PASSWORD=password',

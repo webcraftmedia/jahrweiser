@@ -1,5 +1,7 @@
 import { expect } from '@playwright/test'
 
+import type { User } from '#auth-utils'
+
 import type { Page } from '@playwright/test'
 import type { InternalApi } from 'nitropack/types'
 
@@ -14,8 +16,29 @@ export type ApiResponse<
   M extends keyof InternalApi[P],
 > = InternalApi[P][M]
 
-export const DEFAULT_USER = { name: 'Test User', email: 'test@example.com', role: 'user' }
-export const ADMIN_USER = { name: 'Admin User', email: 'admin@example.com', role: 'admin' }
+/**
+ * What GET /api/_auth/session answers for a logged-in member: the public part
+ * of the session, i.e. `user` (types/auth.d.ts). Not derived via `ApiResponse`:
+ * since nuxt-auth-utils 0.6 the handler returns `{}` early for a request
+ * without a session cookie, so Nitro infers the whole response as `{}` and a
+ * `satisfies` against it would check nothing.
+ */
+export interface SessionResponse {
+  user: User
+}
+
+export const DEFAULT_USER = {
+  uid: 'u-test-user',
+  name: 'Test User',
+  email: 'test@example.com',
+  role: 'user',
+} satisfies User
+export const ADMIN_USER = {
+  uid: 'u-admin-user',
+  name: 'Admin User',
+  email: 'admin@example.com',
+  role: 'admin',
+} satisfies User
 
 export const MOCK_CALENDARS = [
   { key: 'vereinskalender', name: 'Vereinskalender', color: '#3b82f6' },
@@ -340,7 +363,7 @@ export async function mockFeedbackEndpoints(page: Page, { enabled = true } = {})
   return sent
 }
 
-export async function loginAs(page: Page, user: typeof DEFAULT_USER) {
+export async function loginAs(page: Page, user: User) {
   // Mock session endpoint — returns authenticated user
   await page.route('**/api/_auth/session', async (route) =>
     route.fulfill({
@@ -348,8 +371,7 @@ export async function loginAs(page: Page, user: typeof DEFAULT_USER) {
       contentType: 'application/json',
       body: JSON.stringify({
         user,
-        loggedInAt: new Date().toISOString(),
-      } satisfies ApiResponse<'/api/_auth/session', 'get'>),
+      } satisfies SessionResponse),
     }),
   )
 

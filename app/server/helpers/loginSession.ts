@@ -33,8 +33,11 @@ export async function startUserSession(
         role: user.role,
       },
     },
-    // Cookie/seal lives up to the absolute cap; the real validity gate is the
-    // DB `expiresAt`, which the session-check middleware slides on activity.
+    // Cookie/seal lives up to the absolute cap. nuxt-auth-utils (>= 0.6) counts
+    // maxAge from the last write, so a later setUserSession (profile.post)
+    // extends the cookie — harmless: the real validity gate is the DB
+    // `expiresAt`, which the session-check middleware slides on activity and
+    // never past ABSOLUTE_TTL from the row's createdAt.
     { maxAge: ABSOLUTE_TTL_SECONDS },
   )
 

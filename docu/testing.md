@@ -93,9 +93,10 @@ SYNC_SECRET=test-sync-secret npm run test:e2e:full-stack
 In `prod` the suite's settings (`LOGIN_RATE_LIMIT_MS=0`, `BLAETTCHEN_DIR`, …)
 are passed to the *build*: `nuxt.config.ts` reads `process.env` into
 `runtimeConfig`, and the build bakes that into `.output`. At runtime only
-`NUXT_*` variables override it. `NUXT_SESSION_PASSWORD` is passed at runtime,
+`NUXT_*` variables override it. `NUXT_APP_SECRET` is passed at runtime,
 because `node` does not read `.env` and `nuxt dev` is the only mode in which
-nuxt-auth-utils makes one up.
+Nuxt makes one up — a built server refuses to start without it
+(`server/plugins/app-secret.ts`).
 
 The tests call `cli:seed:reset` and `cli:seed:demo` in `beforeAll` so they're
 self-provisioning. They wipe state between runs.

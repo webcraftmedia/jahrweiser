@@ -37,13 +37,25 @@ mariadb --socket=/run/mysqld/mysqld.sock -u jahrweiser -pERSETZE_MICH_MIT_DEM_PA
 Erwartet: Liste mit `information_schema` und `jahrweiser`.
 
 
-## 3) SYNC_SECRET für die App generieren
+## 3) SYNC_SECRET und NUXT_APP_SECRET für die App generieren
 
-Den Output speichern — den Wert brauchst du in `.env` UND später im Cron.
+`SYNC_SECRET` — den Output speichern, den Wert brauchst du in `.env` UND später
+im Cron:
 
 ```
 openssl rand -hex 32
 ```
+
+`NUXT_APP_SECRET` — der Hauptschlüssel, aus dem Nuxt alle weiteren Schlüssel
+ableitet (u. a. den, mit dem nuxt-auth-utils das Session-Cookie versiegelt).
+Mindestens 32 Zeichen; ein Build erzeugt keinen, ohne ihn bricht der Server
+beim Start ab (`server/plugins/app-secret.ts`):
+
+```
+openssl rand -base64 32
+```
+
+Ein Wechsel des Werts meldet alle Mitglieder einmal ab.
 
 
 ## 4) Prod-`.env` ergänzen
@@ -56,6 +68,7 @@ DB_NAME=jahrweiser
 DB_USER=jahrweiser
 DB_PASSWORD=ERSETZE_MICH_MIT_DEM_PASSWORT
 SYNC_SECRET=ERSETZE_MICH_MIT_DEM_SYNC_SECRET
+NUXT_APP_SECRET=ERSETZE_MICH_MIT_DEM_APP_SECRET
 ```
 
 `DB_SOCKET` lässt den mysql2-Treiber direkt den Unix-Socket nutzen statt
@@ -71,12 +84,15 @@ DB_NAME=jahrweiser
 DB_USER=jahrweiser
 DB_PASSWORD=ERSETZE_MICH_MIT_DEM_PASSWORT
 SYNC_SECRET=ERSETZE_MICH_MIT_DEM_SYNC_SECRET
+NUXT_APP_SECRET=ERSETZE_MICH_MIT_DEM_APP_SECRET
 ```
 
 Dann muss der DB-User aber `@'%'` oder `@'127.0.0.1'` sein, nicht `@'localhost'`.
 
-Die bestehenden Werte (`NUXT_SESSION_PASSWORD`, `DAV_URL`, `DAV_USERNAME`,
-`DAV_PASSWORD`, `CLIENT_URI`, `SMTP_*`) UNVERÄNDERT lassen.
+Die bestehenden Werte (`DAV_URL`, `DAV_USERNAME`, `DAV_PASSWORD`, `CLIENT_URI`,
+`SMTP_*`) UNVERÄNDERT lassen. Ein altes `NUXT_SESSION_PASSWORD` wird seit
+nuxt-auth-utils 0.6 nicht mehr gelesen und kann raus (das Modul warnt, solange
+es gesetzt ist).
 
 ### Adressen, ohne die eine Funktion still ausbleibt
 

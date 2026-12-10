@@ -38,7 +38,7 @@ const server = spawn('node', [join(APP_DIR, '.output/server/index.mjs')], {
   env: {
     ...process.env,
     PORT,
-    NUXT_SESSION_PASSWORD: '12345678901234567890123456789012',
+    NUXT_APP_SECRET: '12345678901234567890123456789012',
   },
   stdio: 'ignore',
 })

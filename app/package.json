@@ -67,7 +67,7 @@
     "nuxt-auth-utils": "^0.6.4",
     "nuxt-svgo": "^5.3.6",
     "pug": "^3.0.4",
-    "temporal-polyfill": "0.3.2",
+    "temporal-polyfill": "1.0.9",
     "tsdav": "^2.5.2",
     "tsx": "^4.23.15",
     "vue": "^3.5.47",

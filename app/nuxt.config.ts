@@ -292,6 +292,13 @@ export default defineNuxtConfig({
       // included (scripts/login-size.mjs).
       runtimeOnly: true,
     },
+    // Since @nuxtjs/i18n 10.7 this defaults to true: locale files are then
+    // imported via `#nuxt-i18n/<hash>`, which for server consumers only a
+    // plugin registered with `client: false` resolves. Vitest runs as a server
+    // consumer but @nuxt/test-utils only picks up the client plugins, so every
+    // spec touching i18n fails to load. Keep the optimisation for dev/build and
+    // drop it under Vitest only; remove once i18n/test-utils handle this.
+    experimental: { optimizeMessageBundling: !process.env.VITEST },
   },
   runtimeConfig: {
     // The private keys which are only available within server-side.

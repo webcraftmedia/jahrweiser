@@ -1,5 +1,20 @@
 # Changelog
 
+## [1.19.6](https://github.com/webcraftmedia/jahrweiser/compare/jahrweiser-v1.19.5...jahrweiser-v1.19.6) (2026-12-10)
+
+
+### Build System & Dependencies
+
+* **deps-dev:** bump fake-indexeddb from 6.2.6 to 6.2.8 in /app ([#569](https://github.com/webcraftmedia/jahrweiser/issues/569)) ([dda1771](https://github.com/webcraftmedia/jahrweiser/commit/dda177143e0e8d682c832fcfe1c1bd17082769dd))
+* **deps-dev:** bump prettier from 3.9.10 to 3.10.2 in /app ([#614](https://github.com/webcraftmedia/jahrweiser/issues/614)) ([179810f](https://github.com/webcraftmedia/jahrweiser/commit/179810f38d52798de4d69b95e557e8e7ba8ce09d))
+* **deps-dev:** bump vue-tsc from 3.3.13 to 3.3.14 in /app ([#558](https://github.com/webcraftmedia/jahrweiser/issues/558)) ([9dc9371](https://github.com/webcraftmedia/jahrweiser/commit/9dc937120fd44384ec0bee8ba6983d74109d2119))
+* **deps:** bump @nuxtjs/i18n from 10.6.0 to 10.8.0 in /app ([#616](https://github.com/webcraftmedia/jahrweiser/issues/616)) ([f4d84d5](https://github.com/webcraftmedia/jahrweiser/commit/f4d84d5d821ef242cfd0f7aa9416b27f11ee78e3))
+* **deps:** bump @schedule-x/calendar to 4.9.2 and temporal-polyfill to 0.3.2 in /app ([#615](https://github.com/webcraftmedia/jahrweiser/issues/615)) ([c66c092](https://github.com/webcraftmedia/jahrweiser/commit/c66c092f3d59495d2318f4d3bb00f6b4f7862640))
+* **deps:** bump @schedule-x/events-service from 4.9.1 to 4.9.2 in /app ([#592](https://github.com/webcraftmedia/jahrweiser/issues/592)) ([651d482](https://github.com/webcraftmedia/jahrweiser/commit/651d482be9b98447b1cdc4f5ae6f9d2f1c20a671))
+* **deps:** bump nuxt from 4.6.2 to 4.7.1 in /app ([#620](https://github.com/webcraftmedia/jahrweiser/issues/620)) ([d2ac8f7](https://github.com/webcraftmedia/jahrweiser/commit/d2ac8f70e72b8035ae6e9affb98cb007dc54e8d2))
+* **deps:** bump nuxt-auth-utils from 0.5.32 to 0.6.4 in /app ([#618](https://github.com/webcraftmedia/jahrweiser/issues/618)) ([1e1da73](https://github.com/webcraftmedia/jahrweiser/commit/1e1da73d0d8b098b25a2d4cd7e06ac14f4af117d))
+* **deps:** bump the vitest group in /app ([#619](https://github.com/webcraftmedia/jahrweiser/issues/619)) ([ea3548c](https://github.com/webcraftmedia/jahrweiser/commit/ea3548c1a1a4c3d98a9642d11eacccd1de307b36))
+
 ## [1.19.5](https://github.com/webcraftmedia/jahrweiser/compare/jahrweiser-v1.19.4...jahrweiser-v1.19.5) (2026-12-07)
 
 

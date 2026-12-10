@@ -50,7 +50,9 @@ let replaceStateSpy: ReturnType<typeof vi.spyOn>
 const mockRoute = vi.hoisted(() => {
   // eslint-disable-next-line @typescript-eslint/no-require-imports
   const { reactive } = require('vue')
-  return reactive({ path: '/2025/01', params: {} })
+  // `matched` like every real route: NuxtLink's static rendering (Nuxt >= 4.7)
+  // reads it to decide whether a link is active.
+  return reactive({ path: '/2025/01', params: {}, matched: [] })
 })
 
 mockNuxtImport('useRoute', () => () => mockRoute)

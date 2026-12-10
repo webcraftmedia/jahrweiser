@@ -71,8 +71,9 @@
                 </button>
                 <!-- eslint-disable @intlify/vue-i18n/no-raw-text -->
                 <button :aria-label="nextMonthLabel" @click="navigatePeriod(1)">
-                  <span class="nav-label">{{ nextMonthLabel }} </span
-                  ><span class="nav-arrow">›</span>
+                  <span class="nav-label">{{ nextMonthLabel }} </span><span class="nav-arrow"
+                    >›</span
+                  >
                 </button>
                 <!-- eslint-enable @intlify/vue-i18n/no-raw-text -->
               </div>

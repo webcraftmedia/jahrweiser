@@ -63,7 +63,7 @@
     "ical.js": "^2.2.1",
     "mysql2": "^3.26.1",
     "nodemailer": "^10.6.3",
-    "nuxt": "^4.6.2",
+    "nuxt": "^4.7.1",
     "nuxt-auth-utils": "^0.6.4",
     "nuxt-svgo": "^5.3.6",
     "pug": "^3.0.4",

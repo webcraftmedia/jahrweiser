@@ -3,7 +3,7 @@ import { defineNuxtConfig } from 'nuxt/config'
 import pwaIcons from './assets/pwa-icons.json'
 import { STORAGE_GUARD } from './shared/storageGuard'
 
-import type { NuxtConfig } from 'nuxt/schema'
+import type { Nuxt, NuxtConfig } from 'nuxt/schema'
 
 const isTest = !!process.env.VITEST
 
@@ -16,6 +16,26 @@ const appVersion = isTest ? '0.0.0-test' : process.env.npm_package_version || 'd
  * itself, and the app stops registering a new one.
  */
 const pwaKillSwitch = process.env.PWA_KILL_SWITCH === 'true'
+
+/**
+ * Under Vitest only: keep the `definePageMeta` calls in page components.
+ *
+ * Outside dev, Nuxt tree-shakes them (`optimization.treeShake.composables`)
+ * into `false && definePageMeta(…)` — the meta is extracted at build time.
+ * Vitest runs Nuxt as non-dev, and since Nuxt 4.7 this also hits the
+ * auto-imported call, so every page reports a never-taken `&&` branch and the
+ * 100 % branch threshold fails without a single untested line. At runtime the
+ * call is a no-op outside dev, so tests behave exactly as before. A module
+ * because the defaults are merged with defu, which cannot remove an entry, and
+ * Nuxt reads the list on `modules:done`.
+ */
+function keepPageMetaCallsUnderTest(_options: unknown, nuxt: Nuxt) {
+  const { client, server } = nuxt.options.optimization.treeShake.composables
+  for (const composables of [client, server]) {
+    const app = composables['#app']
+    if (app) composables['#app'] = app.filter((name) => name !== 'definePageMeta')
+  }
+}
 
 /** Light and dark page background — what the status bar should blend into. */
 const THEME_LIGHT = '#faf5eb' // ivory
@@ -116,6 +136,7 @@ export default defineNuxtConfig({
     'nuxt-svgo',
     'nuxt-auth-utils',
     '@vite-pwa/nuxt',
+    ...(isTest ? [keepPageMetaCallsUnderTest] : []),
   ],
   // Service worker and manifest — what is cached, what never is, and why:
   // docu/pwa.md.

@@ -1,5 +1,19 @@
 # Changelog
 
+## [1.19.7](https://github.com/webcraftmedia/jahrweiser/compare/jahrweiser-v1.19.6...jahrweiser-v1.19.7) (2026-12-19)
+
+
+### Build System & Dependencies
+
+* **deps-dev:** bump @playwright/test from 1.65.2 to 1.66.0 in /app ([#628](https://github.com/webcraftmedia/jahrweiser/issues/628)) ([3107e30](https://github.com/webcraftmedia/jahrweiser/commit/3107e3016b3932a5467148d45ee20766c85f6178))
+* **deps-dev:** bump @types/node from 26.6.11 to 26.6.12 in /app ([#621](https://github.com/webcraftmedia/jahrweiser/issues/621)) ([5c13159](https://github.com/webcraftmedia/jahrweiser/commit/5c13159113d9baf5bc638aa9b18fa637f79bb79b))
+* **deps:** bump @fontsource-variable/source-sans-3 from 5.3.1 to 5.3.2 in /app ([#623](https://github.com/webcraftmedia/jahrweiser/issues/623)) ([7559eb3](https://github.com/webcraftmedia/jahrweiser/commit/7559eb3aaa55e6ce86c863308068b15afa57cac1))
+* **deps:** bump @fontsource/abril-fatface from 5.3.0 to 5.3.1 in /app ([#622](https://github.com/webcraftmedia/jahrweiser/issues/622)) ([22b6f75](https://github.com/webcraftmedia/jahrweiser/commit/22b6f75f0ac28ef361b1e68ee0d1c5ee4d1a472a))
+* **deps:** bump @fontsource/permanent-marker from 5.3.0 to 5.3.1 in /app ([#626](https://github.com/webcraftmedia/jahrweiser/issues/626)) ([6c454c2](https://github.com/webcraftmedia/jahrweiser/commit/6c454c230c675b6cbacf6d12865fbc193f282fea))
+* **deps:** bump mysql2 from 3.26.1 to 3.26.6 in /app ([#624](https://github.com/webcraftmedia/jahrweiser/issues/624)) ([3619771](https://github.com/webcraftmedia/jahrweiser/commit/3619771c9d5b89f128291adfe5d54d8233653939))
+* **deps:** bump nodemailer from 10.6.3 to 10.6.6 in /app ([#627](https://github.com/webcraftmedia/jahrweiser/issues/627)) ([52b2751](https://github.com/webcraftmedia/jahrweiser/commit/52b27518ba06fc37fc3c0cfeccef07afeaf65ad6))
+* **deps:** bump vue-router from 5.6.1 to 5.7.0 in /app ([#625](https://github.com/webcraftmedia/jahrweiser/issues/625)) ([65e9ea5](https://github.com/webcraftmedia/jahrweiser/commit/65e9ea50893d32dc2259fb8d27dfba3c4c2665a2))
+
 ## [1.19.6](https://github.com/webcraftmedia/jahrweiser/compare/jahrweiser-v1.19.5...jahrweiser-v1.19.6) (2026-12-10)
 
 

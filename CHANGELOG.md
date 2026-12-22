@@ -1,5 +1,19 @@
 # Changelog
 
+## [1.19.8](https://github.com/webcraftmedia/jahrweiser/compare/jahrweiser-v1.19.7...jahrweiser-v1.19.8) (2026-12-21)
+
+
+### Build System & Dependencies
+
+* **deps-dev:** bump @playwright/test from 1.66.0 to 1.66.1 in /app ([#630](https://github.com/webcraftmedia/jahrweiser/issues/630)) ([0e2e3e6](https://github.com/webcraftmedia/jahrweiser/commit/0e2e3e61ede7ba793b6f1ba33a9472399b78501e))
+* **deps-dev:** bump acorn from 8.19.0 to 8.19.2 in /app ([#634](https://github.com/webcraftmedia/jahrweiser/issues/634)) ([0da5b34](https://github.com/webcraftmedia/jahrweiser/commit/0da5b3418f713953757ceed41c26df94e956a35f))
+* **deps-dev:** bump eslint from 10.16.0 to 10.17.0 in /app ([#636](https://github.com/webcraftmedia/jahrweiser/issues/636)) ([da2fe6d](https://github.com/webcraftmedia/jahrweiser/commit/da2fe6d8483c14d2ea028d64fe2e0b1ef6056d7d))
+* **deps-dev:** bump prettier from 3.10.2 to 3.10.3 in /app ([#637](https://github.com/webcraftmedia/jahrweiser/issues/637)) ([c04f015](https://github.com/webcraftmedia/jahrweiser/commit/c04f01508aeaaf033a06a0fb0ad768ca83acedbd))
+* **deps-dev:** bump vue-tsc from 3.4.1 to 3.4.3 in /app ([#632](https://github.com/webcraftmedia/jahrweiser/issues/632)) ([323bc27](https://github.com/webcraftmedia/jahrweiser/commit/323bc2728871b8ddbbafc41f0d2d5d5074d384d0))
+* **deps:** bump nuxt-auth-utils from 0.6.4 to 0.6.5 in /app ([#633](https://github.com/webcraftmedia/jahrweiser/issues/633)) ([176b3b1](https://github.com/webcraftmedia/jahrweiser/commit/176b3b136e848fc331cb0907564b95de19436c70))
+* **deps:** bump tsx from 4.23.15 to 4.23.16 in /app ([#635](https://github.com/webcraftmedia/jahrweiser/issues/635)) ([01a0ec4](https://github.com/webcraftmedia/jahrweiser/commit/01a0ec4ac35b2febaa0eeed7e82e2bf886edaf12))
+* **deps:** bump vue-router from 5.7.0 to 5.7.5 in /app ([#631](https://github.com/webcraftmedia/jahrweiser/issues/631)) ([90b08a5](https://github.com/webcraftmedia/jahrweiser/commit/90b08a550b04a52687d5f7c8141cdec3dea0a430))
+
 ## [1.19.7](https://github.com/webcraftmedia/jahrweiser/compare/jahrweiser-v1.19.6...jahrweiser-v1.19.7) (2026-12-19)
 
 

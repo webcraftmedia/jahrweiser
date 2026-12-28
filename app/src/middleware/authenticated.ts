@@ -8,4 +8,6 @@ export default defineNuxtRouteMiddleware(async (to) => {
       query: to.path === '/' ? undefined : { redirect: to.path },
     })
   }
+
+  return undefined
 })

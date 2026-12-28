@@ -71,7 +71,7 @@
     "tsdav": "^2.5.3",
     "tsx": "^4.23.16",
     "vue": "^3.5.48",
-    "vue-router": "^5.7.5",
+    "vue-router": "^5.7.7",
     "zod": "^4.6.7"
   },
   "devDependencies": {

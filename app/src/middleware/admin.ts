@@ -4,4 +4,6 @@ export default defineNuxtRouteMiddleware(async () => {
   if (user.value?.role !== 'admin') {
     return navigateTo('/')
   }
+
+  return undefined
 })

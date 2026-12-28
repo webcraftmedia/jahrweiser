@@ -349,7 +349,10 @@ export function useMemberMap() {
     // Nothing shown yet, or a load already on its way: that one is fresh.
     if (!loaded.value || isLoading.value) return
     // An error on screen has nothing worth keeping; try properly again.
-    if (loadError.value) return load()
+    if (loadError.value) {
+      await load()
+      return
+    }
     try {
       const payload = await fetchMembers()
       if (JSON.stringify(payload) !== JSON.stringify(data.value)) apply(payload)

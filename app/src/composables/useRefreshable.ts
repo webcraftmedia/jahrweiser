@@ -67,7 +67,10 @@ export function useRefreshing() {
  * rejection.
  */
 export async function refreshAll(): Promise<void> {
-  if (running) return running
+  if (running) {
+    await running
+    return
+  }
   const refreshing = useRefreshing()
   refreshing.value = true
   let cap: ReturnType<typeof setTimeout> | undefined

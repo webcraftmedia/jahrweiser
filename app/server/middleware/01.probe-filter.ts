@@ -29,7 +29,7 @@ const PROBE_PATH =
   /(?:^|\/)(?:wp-admin|wp-content|wp-includes|wp-json|xmlrpc\.php|cgi-bin|vendor|@fs)(?:\/|$)|\.(?:php|phtml|asp|aspx|jsp|cgi|env)(?:$|[?/])|(?:^|\/)\.(?!well-known(?:$|\/))[^/?]/i
 
 export default defineEventHandler((event) => {
-  if (!PROBE_PATH.test(event.path)) return
+  if (!PROBE_PATH.test(event.path)) return undefined
 
   // Plain assignment rather than `setResponseStatus`: h3 is not a direct
   // dependency of this app, so the helper is only reachable via the auto-import
